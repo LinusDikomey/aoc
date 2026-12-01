@@ -23,4 +23,6 @@ main :: fn {
   println(mul_top_3(out))
 }
 
-mul_top_3 :: fn(l List[(u64, u64)]) -> u64: l.get(0).0 * l.get(1).0 * l.get(2).0
+mul_top_3 :: fn(l List[(u64, u64)]) -> u64: product(
+  take(map(l.iter(), fn(t (u64, u64)): t.0), 3)
+)
