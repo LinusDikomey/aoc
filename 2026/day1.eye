@@ -4,7 +4,7 @@ use std.Ord
 main :: fn {
   input := std.file.read_to_string("input/day1.txt")
   input := collect(map(input.trim().lines().iter(), fn(line str) -> u64: line.parse()))
-  counts: Map[u64, u64] = Map.new()
+  counts := Map.new()
   for i in input.iter() {
     match counts.get(&i) {
       .Some(n): n^ += 1,
