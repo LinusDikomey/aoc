@@ -115,38 +115,26 @@ main :: fn {
   }
 
   print("Part 1: ")
-  print(count(outputs))
+  println(count(outputs))
 
-  outputs.clear()
-
-  max_depth := 5
   while true {
+    curr := collect(map(outputs.iter(), fn(t (*u64, *())): t.0^))
     prev_len := outputs.len
-    recurse(0, &input, &outputs, 0, max_depth)
-    # check if progress was made, we're done otherwise
+    for x in curr.iter() {
+      for inst in input.iter() {
+        y := inst.apply(x)
+        if y != x and y <= 9999 {
+          outputs.insert(y, ())
+        }
+      }
+    }
     if outputs.len == prev_len: break
     print("Found ")
     print(outputs.len - prev_len)
-    print(" new with max depth ")
-    println(max_depth)
-    max_depth += 1
+    println(" new")
   }
   print("Part 2: ")
   print(count(outputs))
 }
 
 count :: fn(outputs Map[u64, ()]) -> u64: sum(map(outputs.iter(), fn(t (*u64, *())): t.0^))
-
-recurse :: fn(x u64, insts *List[Inst], found *Map[u64, ()], depth u64, max_depth u64) {
-  for inst in insts.iter() {
-    y := inst.apply(x)
-    if x == y or y > 9999: continue
-    if found.insert(y, ()).is_none() and depth < max_depth {
-      # print("Found new: ")
-      # print(y)
-      # print("At depth ")
-      # println(depth)
-      recurse(y, insts, found, depth + 1, max_depth)
-    }
-  }
-}
